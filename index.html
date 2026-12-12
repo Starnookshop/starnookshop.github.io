@@ -3,250 +3,187 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Starnook galaxy projector</title>
-<meta name="claude:search" content="A small online store page selling cozy room lights: a galaxy star projector, a sunset lamp, a galaxy crystal ball and a bundle. Visitors see an illustrated night-sky room, pick a colour, read features, shipping and returns, and press Buy to go to checkout. Dark teal night look with warm star light, like a Shopify single-product store.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6IxUp2yM32VyLmCrh1aidc1ofeUP8fWx9oUry33OJT8='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230e0f1a'/%3E%3Cpath d='M16 5l3 7.5 8 .6-6.1 5.2 1.9 7.8L16 21.9 9.2 26.1l1.9-7.8L5 13.1l8-.6z' fill='%23ffcf6b'/%3E%3C/svg%3E">
+<title>Starnook night lights</title>
+<meta name="claude:search" content="An online store for cozy room lights: an astronaut galaxy projector, a sunset lamp, a galaxy crystal ball and a set of all three. Each product has its own full-width section with photos, key facts, price and a Buy button,. Bold oversized type and colour fields that change per product, like a modern agency website.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#06262b;--bg2:#0b3338;--ink:#f3f0e6;--dim:#b8c9c6;--acc:#ff6b4a;--star:#ffe7a8;--line:#1f4a4f}
+:root{color-scheme:light;--ink:#0d0d12;--paper:#f2f0eb;--night:#0e0f1a;--sun:#ff5b2e;--sea:#0a2f38;--star:#ffcf6b}
 *{box-sizing:border-box;min-width:0}
-[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.08;margin:0 0 .5em}
-h1{font-size:clamp(34px,5.4vw,52px)}h2{font-size:clamp(28px,4vw,40px)}h3{font-size:19px}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+h1,h2,h3,.mark{font-family:Unbounded,Inter,sans-serif;line-height:1.05;margin:0}
 a{color:inherit}
-.w{max-width:1240px;margin:0 auto;padding:0 20px}
-nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 20px;max-width:1240px;margin:0 auto}
-nav b{font-family:Sora;font-size:22px;letter-spacing:-.01em}
-nav b span{color:var(--star)}
-nav .links{display:flex;gap:20px;flex-wrap:wrap;font-size:15px;color:var(--dim)}
-nav .links a{text-decoration:none}
-.bar{background:var(--acc);color:#2a0a02;text-align:center;font-weight:600;font-size:14px;padding:8px 12px}
-.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center;padding:28px 20px 60px;max-width:1240px;margin:0 auto}
-.hero p.lead{font-size:18px;color:var(--dim);max-width:34em}
-.art{border-radius:24px;overflow:hidden;background:#041a1e;aspect-ratio:1/1}
-.art img{display:block;width:100%;height:100%;object-fit:cover}
-.thumbs{display:flex;gap:10px;margin-top:10px}.thumbs button{width:72px;height:72px;padding:0;border:2px solid var(--line);border-radius:12px;overflow:hidden;background:none;cursor:pointer}.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
-.price{display:flex;align-items:baseline;gap:12px;margin:18px 0 6px}
-.price strong{font-family:Sora;font-size:36px}
-.price s{color:var(--dim)}
-.price em{font-style:normal;background:var(--star);color:#2b2100;font-weight:600;font-size:13px;padding:3px 9px;border-radius:99px}
-.opts{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
-.opts button{font:inherit;font-size:15px;min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--line);background:var(--bg2);color:var(--ink);cursor:pointer;display:flex;align-items:center;gap:8px}
-.opts button i{width:16px;height:16px;border-radius:50%;display:inline-block}
-.opts button[aria-pressed=true]{border-color:var(--star)}
-.qty{display:flex;align-items:center;gap:12px;margin:6px 0 18px}
-.qty button{width:44px;height:44px;border-radius:12px;border:2px solid var(--line);background:var(--bg2);color:var(--ink);font-size:20px;cursor:pointer}
-.qty output{font-weight:600;min-width:2ch;text-align:center}
-.buy{display:block;width:100%;max-width:420px;text-align:center;background:var(--acc);color:#2a0a02;font:600 18px Sora,sans-serif;padding:16px;border-radius:14px;border:0;cursor:pointer;text-decoration:none}
-.buy:hover{filter:brightness(1.08)}
-button:focus-visible,a:focus-visible{outline:3px solid var(--star);outline-offset:3px}
-.trust{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px;font-size:14px;color:var(--dim)}
-.note{font-size:13px;color:var(--dim);margin-top:10px}
-.card{background:var(--bg2);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
-.card>img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;background:#041a1e}
-.card div{padding:18px 20px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
-.card p{color:var(--dim);margin:0;flex:1}
-.card .row{display:flex;align-items:baseline;gap:10px}
-.card .row strong{font-family:Sora;font-size:24px}
-.card .buy{font-size:16px;padding:12px}
-.facts{margin:0 0 18px;padding-left:20px;color:var(--dim)}.facts li{margin:4px 0}
-.card.bundle{outline:2px solid var(--star)}
-section{padding:64px 0;border-top:1px solid var(--line)}
-section.alt{background:var(--bg2)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:28px}
-.grid p{color:var(--dim);margin:0}
-.big{font-family:Sora;font-size:40px;color:var(--star);display:block;margin-bottom:4px}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:18px;counter-reset:s}
-.steps div{background:var(--bg);border-radius:16px;padding:22px}
-.steps div::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--star);color:#2b2100;font-weight:700;margin-bottom:12px}
-.steps p{color:var(--dim);margin:0}
-table{width:100%;border-collapse:collapse;font-size:15px}
-td{padding:12px 0;border-bottom:1px solid var(--line);vertical-align:top}
-td:first-child{color:var(--dim);width:40%}
-details{border-bottom:1px solid var(--line);padding:16px 0}
-summary{cursor:pointer;font-weight:600;font-size:17px;min-height:28px}
-details p{color:var(--dim);margin:10px 0 0}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}
-footer{padding:40px 0 60px;border-top:1px solid var(--line);font-size:14px;color:var(--dim)}
-footer .grid{gap:20px}
-footer h3{color:var(--ink);font-size:16px}
-footer a{display:block;margin:6px 0;text-decoration:none}
-dialog{background:var(--bg2);color:var(--ink);border:1px solid var(--line);border-radius:18px;max-width:640px;width:calc(100% - 32px);padding:28px}
-dialog::backdrop{background:#000a}
-dialog h2{font-size:26px}
-dialog p,dialog li{color:var(--dim)}
-dialog button{font:inherit;min-height:44px;padding:8px 18px;border-radius:12px;border:0;background:var(--star);color:#2b2100;font-weight:600;cursor:pointer}
-.tw{animation:tw 3s ease-in-out infinite}
-@keyframes tw{50%{opacity:.25}}
-@media(prefers-reduced-motion:reduce){.tw{animation:none}}
-@media(max-width:820px){.hero,.two{grid-template-columns:minmax(0,1fr)}.hero{padding-top:10px}.gal{order:-1}nav .links{display:none}}
+.band{position:relative;padding-block:clamp(48px,7vw,110px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.w{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:10;display:flex;gap:16px;align-items:center;justify-content:space-between;padding:12px max(5vw,16px);background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid #0d0d1214}
+nav b{font-family:Unbounded,sans-serif;font-size:18px;flex:none}
+nav div{display:flex;gap:18px;overflow-x:auto}
+nav div a{text-decoration:none;font-weight:500;white-space:nowrap;padding:10px 0;flex:none}
+/* hero */
+.hero{min-height:calc(100svh - 60px);display:grid;grid-template-rows:1fr auto;padding-bottom:0}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center}
+.hero h1{font-size:clamp(34px,5.4vw,64px)}
+.hero p{font-size:18px;max-width:34em;color:#3b3b46}
+.stats{display:flex;flex-wrap:wrap;gap:28px;margin-top:28px}
+.stats div{font-size:14px;color:#55555f}.stats strong{display:block;font-family:Unbounded,sans-serif;font-size:28px;color:var(--ink)}
+.hero .shot{border-radius:28px;overflow:hidden;aspect-ratio:1;background:#e3e0d8}
+.hero .shot img{width:100%;height:100%;object-fit:cover}
+.mark{font-weight:800;font-size:clamp(36px,12vw,230px);letter-spacing:-.02em;line-height:.8;margin-top:32px;white-space:nowrap;overflow:hidden;text-align:center}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;border-radius:999px;background:var(--ink);color:var(--paper);font-weight:600;text-decoration:none;font-size:17px}
+.cta:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--star);outline-offset:3px}
+/* products */
+.prod .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.prod.flip .gal{order:2}
+.gal .main{border-radius:24px;overflow:hidden;aspect-ratio:1;background:#0003}
+.gal .main img{width:100%;height:100%;object-fit:cover}
+.thumbs{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.thumbs button{width:72px;height:72px;padding:0;border-radius:14px;overflow:hidden;border:2px solid transparent;background:none;cursor:pointer;opacity:.7}
+.thumbs button[aria-pressed=true]{border-color:currentColor;opacity:1}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.prod h2{font-size:clamp(32px,4.4vw,52px);margin-bottom:14px}
+.prod .lead{font-size:18px;margin:0 0 18px;opacity:.85;max-width:34em}
+.prod ul{margin:0 0 24px;padding:0;list-style:none;display:grid;gap:10px}
+.prod li{padding-left:28px;position:relative}
+.prod li::before{content:"";position:absolute;left:0;top:.45em;width:12px;height:12px;border-radius:50%;background:var(--star)}
+.price{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:20px}
+.price strong{font-family:Unbounded,sans-serif;font-size:40px}
+.price s{opacity:.6;font-size:18px}
+.price em{font-style:normal;font-weight:600;background:var(--star);color:var(--ink);padding:4px 10px;border-radius:999px;font-size:14px}
+.p-projector{background:var(--night);color:#f4efe6}
+.p-sunset{background:var(--sun);color:#1a0700}
+.p-sunset li::before{background:#1a0700}
+.p-orb{background:var(--sea);color:#eafcff}
+.p-bundle{background:var(--paper);color:var(--ink)}
+.p-projector .cta,.p-orb .cta{background:#f4efe6;color:var(--ink)}
+.p-sunset .cta{background:#1a0700;color:#ffe9dc}
+.sub{font-size:14px;opacity:.75;margin-top:12px}
+/* info */
+.info{background:var(--ink);color:#f4efe6}
+.info h2{font-size:clamp(30px,4vw,48px);margin-bottom:28px}
+.perks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:28px;margin-bottom:56px}
+.perks strong{display:block;font-family:Unbounded,sans-serif;font-size:30px;color:var(--star)}
+.perks p{margin:6px 0 0;color:#c9c6d6}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+details{border-top:1px solid #ffffff22;padding:14px 0}
+summary{cursor:pointer;font-weight:600;font-size:17px;padding:10px 0}
+details p{color:#c9c6d6;margin:10px 0 0}
+footer{background:var(--ink);color:#c9c6d6;padding:28px max(5vw,16px) 40px;border-top:1px solid #ffffff22;font-size:14px}
+footer a{display:inline-block;padding:10px 0}
+footer .w{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+@media(max-width:820px){.hero .top,.prod .w,.two{grid-template-columns:minmax(0,1fr)}.prod.flip .gal{order:0}.hero{min-height:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<div class="bar">Free worldwide shipping · 30-day happy-sky guarantee</div>
-<nav><b>Star<span>nook</span></b><div class="links"><a href="#shop">Shop</a><a href="#features">Features</a><a href="#how">How it works</a><a href="#specs">Specs</a><a href="#faq">FAQ</a><a href="#policies">Policies</a></div></nav>
+<nav><b>Starnook</b><div><a href="#projector">Projector</a><a href="#sunset">Sunset lamp</a><a href="#orb">Crystal ball</a><a href="#bundle">Set</a><a href="#help">Help</a></div></nav>
 
-<main>
-<div class="hero">
-  <div class="gal"><div class="art"><img id="main" src="img/projector-2.jpg" alt="White astronaut galaxy projector with remote, projecting a nebula"></div>
-    <div class="thumbs" id="thumbs"><button aria-label="Photo 1"><img src="img/projector-2.jpg" alt=""></button><button aria-label="Photo 2"><img src="img/projector-1.jpg" alt=""></button></div></div>
+<header class="band hero">
+  <div class="w top">
+    <div>
+      <h1>Turn your room into a night sky</h1>
+      <p>Star projectors and mood lamps that change how a room feels the moment you switch off the big light. Pick one below, see it up close, then check out securely with Stripe.</p>
+      <a class="cta" href="#projector">See the lights</a>
+      <div class="stats"><div><strong>Free</strong>worldwide shipping</div><div><strong>14 days</strong>to change your mind</div><div><strong>30 days</strong>guarantee</div></div>
+    </div>
+    <div class="shot"><img decoding="async" src="img/projector-2.jpg" alt="White astronaut galaxy projector with remote, projecting a nebula"></div>
+  </div>
+  <div class="mark" aria-hidden="true">STARNOOK</div>
+</header>
+
+<main id="products">
+<section class="band prod p-projector" id="projector"><div class="w">
+  <div class="gal">
+    <div class="main"><img decoding="async" src="img/projector-2.jpg" alt="Astronaut galaxy projector" loading="eager"></div>
+    <div class="thumbs"><button type="button" aria-label="Astronaut galaxy projector photo 1" aria-pressed="true" data-src="img/projector-2.jpg"><img decoding="async" src="img/projector-2.jpg" alt="" loading="lazy"></button><button type="button" aria-label="Astronaut galaxy projector photo 2" aria-pressed="false" data-src="img/projector-1.jpg"><img decoding="async" src="img/projector-1.jpg" alt="" loading="lazy"></button></div>
+  </div>
   <div>
-    <h1>Put the whole night sky on your ceiling</h1>
-    <p class="lead">A palm-sized astronaut that projects a slowly drifting nebula and thousands of stars. Bedtime for kids gets easier, and your room becomes the best place to watch a film.</p>
-    <ul class="facts" id="facts" hidden></ul>
-    <div class="price"><strong id="price">€39.99</strong><s>€59.99</s><em>Save 33%</em></div>
-    <div class="opts" role="group" aria-label="Colour" id="opts"></div>
-    <div class="qty" hidden><button id="minus" aria-label="One less">−</button><output id="q">1</output><button id="plus" aria-label="One more">+</button></div>
-    <a class="buy" id="buy" href="https://buy.stripe.com/test_4gMcN58tR9aobpNapcdAk00">Buy now</a>
-    <div class="trust"><span>Secure card, Apple Pay and Google Pay checkout</span><span>Ships in 1–3 days</span></div>
-    <p class="note" id="checkoutNote"></p>
-  </div>
-</div>
-
-<section id="shop"><div class="w">
-  <h2>Light up the whole room</h2>
-  <div class="grid" id="cards"></div>
-</div></section>
-
-<section id="features" class="alt"><div class="w">
-  <h2>Why people keep it on all night</h2>
-  <div class="grid">
-    <div><span class="big">8</span><h3>Nebula colours</h3><p>Mix teal, coral, violet and more, or let it cycle on its own.</p></div>
-    <div><span class="big">360°</span><h3>Adjustable head</h3><p>The magnetic helmet tilts so you can aim the sky at the ceiling, a wall or above the bed.</p></div>
-    <div><span class="big">60 min</span><h3>Sleep timer</h3><p>Set 30 or 60 minutes and it fades out after you fall asleep.</p></div>
-    <div><span class="big">USB-C</span><h3>Plugs in anywhere</h3><p>Runs from any phone charger or laptop port. Cable included.</p></div>
+    <h2>Astronaut galaxy projector</h2>
+    <p class="lead">A palm-sized astronaut that projects a slowly drifting nebula and thousands of stars. Bedtime gets easier, and your room becomes the best place to watch a film.</p>
+    <ul><li>8 nebula colours, mixed or cycling on their own</li><li>Magnetic helmet tilts 360° to aim the sky at the ceiling or a wall</li><li>30 or 60 minute sleep timer that fades out</li><li>USB-C powered, remote and cable included</li></ul>
+    <div class="price"><strong>€39.99</strong><s>€59.99</s><em>Save 33%</em></div>
+    <a class="cta" href="https://buy.stripe.com/test_4gMcN58tR9aobpNapcdAk00">Buy now</a>
+    <p class="sub">Free worldwide shipping · Secure checkout by Stripe</p>
   </div>
 </div></section>
-
-<section id="how"><div class="w">
-  <h2>Set up in under a minute</h2>
-  <div class="steps">
-    <div><h3>Plug it in</h3><p>Connect the USB-C cable to any charger.</p></div>
-    <div><h3>Aim the helmet</h3><p>Tilt the head toward the ceiling and turn off the lights.</p></div>
-    <div><h3>Pick a mood</h3><p>Use the remote to choose colours, star brightness and drift speed.</p></div>
+<section class="band prod p-sunset flip" id="sunset"><div class="w">
+  <div class="gal">
+    <div class="main"><img decoding="async" src="img/sunset-1.jpg" alt="Sunset lamp" loading="lazy"></div>
+    <div class="thumbs"><button type="button" aria-label="Sunset lamp photo 1" aria-pressed="true" data-src="img/sunset-1.jpg"><img decoding="async" src="img/sunset-1.jpg" alt="" loading="lazy"></button><button type="button" aria-label="Sunset lamp photo 2" aria-pressed="false" data-src="img/sunset-2.jpg"><img decoding="async" src="img/sunset-2.jpg" alt="" loading="lazy"></button></div>
   </div>
-</div></section>
-
-<section id="specs" class="alt"><div class="w two">
   <div>
-    <h2>Specs</h2>
-    <table>
-      <tr><td>Size</td><td>About 14 × 9 × 20 cm</td></tr>
-      <tr><td>Power</td><td>5 V USB-C, about 5 W</td></tr>
-      <tr><td>Projection</td><td>Stars plus nebula, 8 colours, rotation on or off</td></tr>
-      <tr><td>Control</td><td>Buttons on the base and an infrared remote</td></tr>
-      <tr><td>In the box</td><td>Projector, remote, USB-C cable, guide</td></tr>
-    </table>
-    <p class="note">Photos and specs are from the supplier's listing.</p>
-  </div>
-  <div id="faq">
-    <h2>Questions</h2>
-    <details><summary>How long does shipping take?</summary><p>Orders leave within 1–3 working days and usually arrive in 7–15 working days, depending on your country. You get a tracking link by email.</p></details>
-    <details><summary>Can I return it?</summary><p>Yes. You have 14 days from delivery to change your mind under EU law, and our 30-day guarantee covers anything that arrives faulty.</p></details>
-    <details><summary>Is it safe for a child's room?</summary><p>It runs on low-voltage USB power, stays cool to the touch and has no small loose parts.</p></details>
-    <details><summary>How dark does the room need to be?</summary><p>The darker the better. With the lights off, the stars and nebula cover a ceiling of about 15–20 m².</p></details>
+    <h2>Sunset lamp</h2>
+    <p class="lead">Throws a warm golden-hour glow on any wall, any time of day. The light everyone uses for photos, streams and slow evenings.</p>
+    <ul><li>16 light colours, switched with the included remote</li><li>Adjustable head to aim the glow at any wall or ceiling</li><li>USB powered: plugs into any phone charger or laptop</li><li>Great for golden-hour selfies, bedrooms and streaming setups</li></ul>
+    <div class="price"><strong>€19.99</strong><s>€29.99</s><em>Save 33%</em></div>
+    <a class="cta" href="https://buy.stripe.com/test_9B6fZh39x9ao0L9btgdAk01">Buy now</a>
+    <p class="sub">Free worldwide shipping · Secure checkout by Stripe</p>
   </div>
 </div></section>
-<section id="policies" class="alt"><div class="w">
-  <h2>Shipping, returns and policies</h2>
-  <div id="polList"></div>
+<section class="band prod p-orb" id="orb"><div class="w">
+  <div class="gal">
+    <div class="main"><img decoding="async" src="img/orb-1.jpg" alt="Galaxy crystal ball" loading="lazy"></div>
+    <div class="thumbs"><button type="button" aria-label="Galaxy crystal ball photo 1" aria-pressed="true" data-src="img/orb-1.jpg"><img decoding="async" src="img/orb-1.jpg" alt="" loading="lazy"></button><button type="button" aria-label="Galaxy crystal ball photo 2" aria-pressed="false" data-src="img/orb-2.jpg"><img decoding="async" src="img/orb-2.jpg" alt="" loading="lazy"></button></div>
+  </div>
+  <div>
+    <h2>Galaxy crystal ball</h2>
+    <p class="lead">A whole galaxy etched inside a clear crystal ball, lit from below. A calm night light for a desk or bedside, and an easy gift.</p>
+    <ul><li>5 cm clear crystal ball with a 3D galaxy laser-etched inside</li><li>Wooden base with a warm LED that lights the galaxy from below</li><li>USB powered, small enough for a desk, shelf or bedside table</li><li>Comes boxed, ready to give as a gift</li></ul>
+    <div class="price"><strong>€19.99</strong><s>€27.99</s><em>Save 29%</em></div>
+    <a class="cta" href="https://buy.stripe.com/test_8x25kDeSfcmActRdBodAk02">Buy now</a>
+    <p class="sub">Free worldwide shipping · Secure checkout by Stripe</p>
+  </div>
 </div></section>
-</main>
+<section class="band prod p-bundle flip" id="bundle"><div class="w">
+  <div class="gal">
+    <div class="main"><img decoding="async" src="img/bundle.jpg" alt="Night room set" loading="lazy"></div>
+    <div class="thumbs"><button type="button" aria-label="Night room set photo 1" aria-pressed="true" data-src="img/bundle.jpg"><img decoding="async" src="img/bundle.jpg" alt="" loading="lazy"></button><button type="button" aria-label="Night room set photo 2" aria-pressed="false" data-src="img/projector-2.jpg"><img decoding="async" src="img/projector-2.jpg" alt="" loading="lazy"></button><button type="button" aria-label="Night room set photo 3" aria-pressed="false" data-src="img/sunset-1.jpg"><img decoding="async" src="img/sunset-1.jpg" alt="" loading="lazy"></button><button type="button" aria-label="Night room set photo 4" aria-pressed="false" data-src="img/orb-1.jpg"><img decoding="async" src="img/orb-1.jpg" alt="" loading="lazy"></button></div>
+  </div>
+  <div>
+    <h2>Night room set</h2>
+    <p class="lead">All three lights together: stars on the ceiling, sunset on the wall and a glowing galaxy by the bed.</p>
+    <ul><li>Astronaut galaxy projector (€39.99 on its own)</li><li>Sunset lamp (€19.99 on its own)</li><li>Galaxy crystal ball (€19.99 on its own)</li><li>You save €19.98 compared with buying them separately</li></ul>
+    <div class="price"><strong>€59.99</strong><s>€79.97</s><em>Save 25%</em></div>
+    <a class="cta" href="https://buy.stripe.com/test_4gM00jcK786k3XlgNAdAk03">Buy now</a>
+    <p class="sub">Free worldwide shipping · Secure checkout by Stripe</p>
+  </div>
+</div></section></main>
 
-<footer><div class="w grid">
-  <div><h3>Starnook</h3><p>Small things that make a room feel like somewhere else.</p></div>
-  <div><h3>Help</h3><a href="#" data-p="shipping">Shipping</a><a href="#" data-p="returns">Returns and refunds</a><a href="#" data-p="contact">Contact</a></div>
-  <div><h3>Legal</h3><a href="#" data-p="privacy">Privacy</a><a href="#" data-p="terms">Terms of sale</a><a href="#" data-p="imprint">Business details</a></div>
-</div></footer>
+<section class="band info" id="help"><div class="w">
+  <h2>Ordering made simple</h2>
+  <div class="perks">
+    <div><strong>1–3 days</strong><p>to pack and send your order, with a tracking link by email.</p></div>
+    <div><strong>7–15 days</strong><p>usual delivery time, depending on your country.</p></div>
+    <div><strong>Stripe</strong><p>card, Apple Pay and Google Pay checkout. We never see your card number.</p></div>
+  </div>
+  <div class="two">
+    <div>
+      <h3 style="font-size:22px;margin-bottom:8px">Questions</h3>
+      <details><summary>How long does shipping take?</summary><p>Orders leave within 1–3 working days and usually arrive in 7–15 working days, depending on your country. You get a tracking link by email.</p></details>
+      <details><summary>Can I return it?</summary><p>Yes. You have 14 days from delivery to change your mind under EU law, and our 30-day guarantee covers anything that arrives faulty.</p></details>
+      <details><summary>Is it safe for a child's room?</summary><p>All our lights run on low-voltage USB power and stay cool to the touch.</p></details>
+      <details><summary>How dark does the room need to be?</summary><p>The darker the better. With the lights off, the projector's stars cover a ceiling of about 15–20 m².</p></details>
+    </div>
+    <div>
+      <h3 style="font-size:22px;margin-bottom:8px">Shipping, returns and policies</h3>
+      <div id="pol"><details><summary>Shipping</summary><p>Free worldwide shipping. Orders are processed within 1–3 working days and usually arrive in 7–15 working days, depending on your country. A tracking link is emailed once your order ships. If your parcel has not arrived within 25 working days, write to yanislavangelov0@gmail.com and we will resend it or refund you.</p></details><details><summary>Returns and refunds</summary><p>You may cancel your order within 14 days of delivery without giving a reason. Email yanislavangelov0@gmail.com with your order number and we will send return instructions. Refunds go back to your original payment method within 14 days of receiving your notice, once the item is returned or proof of return is sent. If an item arrives damaged or stops working within 30 days, send a photo or short video and we will replace or refund it at no cost to you.</p></details><details><summary>Privacy</summary><p>We collect only what is needed to deliver your order: your name, address, email and order details. Payments are handled by Stripe; we never see your full card number. Your details are shared only with our payment provider and our fulfilment and shipping partners. You can ask to see or delete your data at yanislavangelov0@gmail.com.</p></details><details><summary>Terms of sale</summary><p>Prices are in euros and include VAT where it applies. A contract is formed when payment is confirmed. Statutory warranty rights under EU consumer law apply in addition to our 30-day guarantee.</p></details><details><summary>Contact and business details</summary><p>Starnook, Sofia, Bulgaria. Email yanislavangelov0@gmail.com. We reply within one working day.</p></details></div>
+    </div>
+  </div>
+</div></section>
 
-<dialog id="pol"><div id="polBody"></div><button id="polClose">Close</button></dialog>
+<footer><div class="w"><span id="seller">Starnook, Sofia, Bulgaria</span><span>Email: <a id="mail" href="mailto:yanislavangelov0@gmail.com">yanislavangelov0@gmail.com</a></span><span>Photos and specs are from our suppliers' listings.</span></div></footer>
 
-<script>
-{
-// === Store settings: fill these in before going live ===
-const SHOP = {
-  name: 'Starnook',
-  email: 'yanislavangelov0@gmail.com',
-  seller: 'Starnook, Sofia, Bulgaria',
-  // Stripe Payment Links, TEST mode (sandbox). Swap for live links after Stripe is activated.
-  links: {"projector": "https://buy.stripe.com/test_4gMcN58tR9aobpNapcdAk00", "sunset": "https://buy.stripe.com/test_9B6fZh39x9ao0L9btgdAk01", "orb": "https://buy.stripe.com/test_8x25kDeSfcmActRdBodAk02", "bundle": "https://buy.stripe.com/test_4gM00jcK786k3XlgNAdAk03"},
-};
-const ITEMS = [
-  {id:'projector', img:'img/projector-2.jpg', name:'Astronaut galaxy projector', price:'€39.99', was:'€59.99', text:'Projects a drifting nebula and thousands of stars on your ceiling. 8 colours, remote and sleep timer.'},
-  {id:'sunset', img:'img/sunset-1.jpg', imgs:['img/sunset-1.jpg','img/sunset-2.jpg'], facts:['16 light colours, switched with the included remote','Adjustable head so you can aim the glow at any wall or ceiling','USB powered: plugs into any phone charger or laptop','Great for golden-hour selfies, bedrooms and streaming setups'], name:'Sunset lamp', price:'€19.99', was:'€29.99', text:'Throws a warm golden-hour glow on any wall. 16 colours and a remote.'},
-  {id:'orb', img:'img/orb-1.jpg', imgs:['img/orb-1.jpg','img/orb-2.jpg'], facts:['5 cm clear crystal ball with a 3D galaxy laser-etched inside','Wooden base with a warm LED that lights the galaxy from below','USB powered, small enough for a desk, shelf or bedside table','Comes boxed, ready to give as a gift'], name:'Galaxy crystal ball', price:'€19.99', was:'€27.99', text:'A 5 cm crystal ball with a laser-etched galaxy inside, lit from below by a wooden LED base. USB powered.'},
-  {id:'bundle', img:'img/bundle.jpg', imgs:['img/bundle.jpg','img/projector-2.jpg','img/sunset-1.jpg','img/orb-1.jpg'], facts:['Astronaut galaxy projector (€39.99 on its own)','Sunset lamp (€19.99 on its own)','Galaxy crystal ball (€19.99 on its own)','You save €19.98 compared with buying them separately','Free worldwide shipping on the whole set'], name:'Night room set', price:'€59.99', was:'€79.97', text:'All three: galaxy projector, sunset lamp and crystal ball. Best value.', bundle:true},
-];
-const colours = [['Astronaut white','#f3f0e6']];
-let pick = colours[0][0], q = 1, cur = 'projector';
-const $ = id => document.getElementById(id);
-
-const drawOpts = () => {
-  $('opts').innerHTML = colours.map(([n,c]) => `<button type="button" aria-pressed="${n===pick}" data-c="${n}"><i style="background:${c}"></i>${n}</button>`).join('');
-};
-const renderCards = () => {
-  $('cards').innerHTML = ITEMS.map(it => `<article class="card${it.bundle?' bundle':''}"><img src="${it.img}" alt="${it.name}" loading="lazy" data-pv="${it.id}" style="cursor:pointer"><div><h3 data-pv="${it.id}" style="cursor:pointer">${it.name}</h3><p>${it.text}</p><div class="row"><strong>${it.price}</strong><s>${it.was}</s></div><a class="buy" href="#top" data-pv="${it.id}">View details</a></div></article>`).join('');
-};
-const sync = () => {
-  $('q').textContent = q;
-  $('buy').href = SHOP.links[cur];
-};
-$('opts').addEventListener('click', e => {
-  const b = e.target.closest('button');
-  if (!b) return;
-  pick = b.dataset.c;
-  drawOpts();
-  sync();
+<script>{
+// Stripe Payment Links are in the Buy buttons' href (search for buy.stripe.com). They are TEST links until Stripe is activated.
+document.getElementById('products').addEventListener('click', e => {
+  const b = e.target.closest('.thumbs button'); if (!b) return;
+  b.closest('.gal').querySelector('.main img').src = b.dataset.src;
+  b.parentNode.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
 });
-$('minus').onclick = () => { q = Math.max(1, q-1); sync(); };
-$('plus').onclick = () => { q = Math.min(5, q+1); sync(); };
-renderCards();
-// Preview: clicking a card's photo or name shows that item at the top of the page
-const hero = document.querySelector('.hero'), orig = {h1: hero.querySelector('h1').textContent, lead: hero.querySelector('.lead').textContent, thumbs: $('thumbs').innerHTML};
-$('cards').addEventListener('click', e => {
-  const el = e.target.closest('[data-pv]'); if (!el) return; e.preventDefault();
-  const it = ITEMS.find(i => i.id === el.dataset.pv), base = it.id === 'projector';
-  cur = it.id;
-  $('main').src = it.img; $('main').alt = it.name;
-  hero.querySelector('h1').textContent = base ? orig.h1 : it.name;
-  hero.querySelector('.lead').textContent = base ? orig.lead : it.text;
-  $('price').textContent = it.price; hero.querySelector('.price s').textContent = it.was;
-  hero.querySelector('.price em').textContent = 'Save ' + Math.round((1 - parseFloat(it.price.slice(1)) / parseFloat(it.was.slice(1))) * 100) + '%';
-  $('thumbs').innerHTML = base ? orig.thumbs : it.imgs.map((src, i) => `<button aria-label="Photo ${i+1}"><img src="${src}" alt=""></button>`).join('');
-  $('facts').innerHTML = base ? '' : it.facts.map(f => `<li>${f}</li>`).join(''); $('facts').hidden = base;
-  $('opts').hidden = !base;
-  sync(); hero.scrollIntoView({behavior: 'smooth'});
-});
-drawOpts();
-sync();
-// stars
-const g = $('stars'); let s = ''; if (g) {
-for (let i = 0; i < 140; i++) {
-  const x = Math.random()*600, y = Math.random()*440*Math.random()+10, r = Math.random()*1.8+.4;
-  s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(2)}" fill="#ffe7a8" ${i%5?'':'class="tw" style="animation-delay:'+(Math.random()*3).toFixed(2)+'s"'}/>`;
-}
-g.innerHTML = s; }
-
-// policy pages
-const P = {
-  shipping: ['Shipping', `<p>Free worldwide shipping. Orders are processed within 1–3 working days and usually arrive in 7–15 working days, depending on your country. A tracking link is emailed once your order ships.</p><p>If your parcel has not arrived within 25 working days, write to ${SHOP.email} and we will resend it or refund you.</p>`],
-  returns: ['Returns and refunds', `<p>You may cancel your order within 14 days of delivery without giving a reason. Email ${SHOP.email} with your order number and we will send return instructions. Refunds go back to your original payment method within 14 days of receiving your notice, once the item is returned or proof of return is sent.</p><p>If your projector arrives damaged or stops working within 30 days, send a photo or short video and we will replace or refund it at no cost to you.</p>`],
-  contact: ['Contact', `<p>Email ${SHOP.email}. We reply within one working day.</p>`],
-  privacy: ['Privacy', `<p>We collect only what is needed to deliver your order: your name, address, email and order details. Payments are handled by Stripe; we never see your full card number. Your details are shared only with our payment provider and our fulfilment and shipping partners. You can ask to see or delete your data at ${SHOP.email}.</p>`],
-  terms: ['Terms of sale', `<p>Prices are in euros and include VAT where it applies. A contract is formed when payment is confirmed. Statutory warranty rights under EU consumer law apply in addition to our 30-day guarantee.</p>`],
-  imprint: ['Business details', `<p>${SHOP.seller}</p><p>Email: ${SHOP.email}</p>`]
-};
-$('polList').innerHTML = Object.entries(P).map(([k,[t,b]]) => `<details id="p-${k}"><summary>${t}</summary>${b}</details>`).join('');
-document.querySelector('footer').addEventListener('click', e => {
-  const a = e.target.closest('a[data-p]'); if (!a) return; e.preventDefault();
-  const [t, body] = P[a.dataset.p]; $('polBody').innerHTML = `<h2>${t}</h2>${body}`; $('pol').showModal();
-});
-$('polClose').onclick = () => $('pol').close();
-
-$('thumbs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) $('main').src = b.querySelector('img').src; });
-drawOpts(); sync();
-}
-</script>
+}</script>
 </body>
 </html>

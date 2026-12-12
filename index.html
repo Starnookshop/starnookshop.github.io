@@ -49,6 +49,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--star);outline-offse
 .card .row{display:flex;align-items:baseline;gap:10px}
 .card .row strong{font-family:Sora;font-size:24px}
 .card .buy{font-size:16px;padding:12px}
+.facts{margin:0 0 18px;padding-left:20px;color:var(--dim)}.facts li{margin:4px 0}
 .card.bundle{outline:2px solid var(--star)}
 section{padding:64px 0;border-top:1px solid var(--line)}
 section.alt{background:var(--bg2)}
@@ -92,6 +93,7 @@ dialog button{font:inherit;min-height:44px;padding:8px 18px;border-radius:12px;b
   <div>
     <h1>Put the whole night sky on your ceiling</h1>
     <p class="lead">A palm-sized astronaut that projects a slowly drifting nebula and thousands of stars. Bedtime for kids gets easier, and your room becomes the best place to watch a film.</p>
+    <ul class="facts" id="facts" hidden></ul>
     <div class="price"><strong id="price">€39.99</strong><s>€59.99</s><em>Save 33%</em></div>
     <div class="opts" role="group" aria-label="Colour" id="opts"></div>
     <div class="qty" hidden><button id="minus" aria-label="One less">−</button><output id="q">1</output><button id="plus" aria-label="One more">+</button></div>
@@ -171,9 +173,9 @@ const SHOP = {
 };
 const ITEMS = [
   {id:'projector', img:'img/projector-2.jpg', name:'Astronaut galaxy projector', price:'€39.99', was:'€59.99', text:'Projects a drifting nebula and thousands of stars on your ceiling. 8 colours, remote and sleep timer.'},
-  {id:'sunset', img:'img/sunset-1.jpg', name:'Sunset lamp', price:'€19.99', was:'€29.99', text:'Throws a warm golden-hour glow on any wall. 16 colours and a remote.'},
-  {id:'orb', img:'img/orb-1.jpg', name:'Galaxy crystal ball', price:'€19.99', was:'€27.99', text:'A 5 cm crystal ball with a laser-etched galaxy inside, lit from below by a wooden LED base. USB powered.'},
-  {id:'bundle', img:'img/bundle.jpg', name:'Night room set', price:'€59.99', was:'€79.97', text:'All three: galaxy projector, sunset lamp and crystal ball. Best value.', bundle:true},
+  {id:'sunset', img:'img/sunset-1.jpg', imgs:['img/sunset-1.jpg','img/sunset-2.jpg'], facts:['16 light colours, switched with the included remote','Adjustable head so you can aim the glow at any wall or ceiling','USB powered: plugs into any phone charger or laptop','Great for golden-hour selfies, bedrooms and streaming setups'], name:'Sunset lamp', price:'€19.99', was:'€29.99', text:'Throws a warm golden-hour glow on any wall. 16 colours and a remote.'},
+  {id:'orb', img:'img/orb-1.jpg', imgs:['img/orb-1.jpg','img/orb-2.jpg'], facts:['5 cm clear crystal ball with a 3D galaxy laser-etched inside','Wooden base with a warm LED that lights the galaxy from below','USB powered, small enough for a desk, shelf or bedside table','Comes boxed, ready to give as a gift'], name:'Galaxy crystal ball', price:'€19.99', was:'€27.99', text:'A 5 cm crystal ball with a laser-etched galaxy inside, lit from below by a wooden LED base. USB powered.'},
+  {id:'bundle', img:'img/bundle.jpg', imgs:['img/bundle.jpg','img/projector-2.jpg','img/sunset-1.jpg','img/orb-1.jpg'], facts:['Astronaut galaxy projector (€39.99 on its own)','Sunset lamp (€19.99 on its own)','Galaxy crystal ball (€19.99 on its own)','You save €19.98 compared with buying them separately','Free worldwide shipping on the whole set'], name:'Night room set', price:'€59.99', was:'€79.97', text:'All three: galaxy projector, sunset lamp and crystal ball. Best value.', bundle:true},
 ];
 const colours = [['Astronaut white','#f3f0e6']];
 let pick = colours[0][0], q = 1, cur = 'projector';
@@ -183,7 +185,7 @@ const drawOpts = () => {
   $('opts').innerHTML = colours.map(([n,c]) => `<button type="button" aria-pressed="${n===pick}" data-c="${n}"><i style="background:${c}"></i>${n}</button>`).join('');
 };
 const renderCards = () => {
-  $('cards').innerHTML = ITEMS.map(it => `<article class="card${it.bundle?' bundle':''}"><img src="${it.img}" alt="${it.name}" loading="lazy" data-pv="${it.id}" style="cursor:pointer"><div><h3 data-pv="${it.id}" style="cursor:pointer">${it.name}</h3><p>${it.text}</p><div class="row"><strong>${it.price}</strong><s>${it.was}</s></div><a class="buy" href="${SHOP.links[it.id]}">Buy now</a></div></article>`).join('');
+  $('cards').innerHTML = ITEMS.map(it => `<article class="card${it.bundle?' bundle':''}"><img src="${it.img}" alt="${it.name}" loading="lazy" data-pv="${it.id}" style="cursor:pointer"><div><h3 data-pv="${it.id}" style="cursor:pointer">${it.name}</h3><p>${it.text}</p><div class="row"><strong>${it.price}</strong><s>${it.was}</s></div><a class="buy" href="#top" data-pv="${it.id}">View details</a></div></article>`).join('');
 };
 const sync = () => {
   $('q').textContent = q;
@@ -202,7 +204,7 @@ renderCards();
 // Preview: clicking a card's photo or name shows that item at the top of the page
 const hero = document.querySelector('.hero'), orig = {h1: hero.querySelector('h1').textContent, lead: hero.querySelector('.lead').textContent, thumbs: $('thumbs').innerHTML};
 $('cards').addEventListener('click', e => {
-  const el = e.target.closest('[data-pv]'); if (!el) return;
+  const el = e.target.closest('[data-pv]'); if (!el) return; e.preventDefault();
   const it = ITEMS.find(i => i.id === el.dataset.pv), base = it.id === 'projector';
   cur = it.id;
   $('main').src = it.img; $('main').alt = it.name;
@@ -210,7 +212,8 @@ $('cards').addEventListener('click', e => {
   hero.querySelector('.lead').textContent = base ? orig.lead : it.text;
   $('price').textContent = it.price; hero.querySelector('.price s').textContent = it.was;
   hero.querySelector('.price em').textContent = 'Save ' + Math.round((1 - parseFloat(it.price.slice(1)) / parseFloat(it.was.slice(1))) * 100) + '%';
-  $('thumbs').innerHTML = base ? orig.thumbs : `<button aria-label="Photo 1"><img src="${it.img}" alt=""></button>`;
+  $('thumbs').innerHTML = base ? orig.thumbs : it.imgs.map((src, i) => `<button aria-label="Photo ${i+1}"><img src="${src}" alt=""></button>`).join('');
+  $('facts').innerHTML = base ? '' : it.facts.map(f => `<li>${f}</li>`).join(''); $('facts').hidden = base;
   $('opts').hidden = !base;
   sync(); hero.scrollIntoView({behavior: 'smooth'});
 });
